@@ -1,8 +1,10 @@
 """Comparaison des durées de plusieurs programmes qui font le même calcul.
 
 Chaque programme est un :class:`Candidate`. Le premier sert de référence : les
-autres sont comparés à lui. Chaque programme est lancé une fois avant les
-mesures : la compilation des noyaux et la création des threads ne comptent pas.
+autres sont comparés à lui. Chaque programme est lancé au moins une fois
+avant les mesures : la compilation des noyaux et la création des threads ne
+comptent pas. Un programme GPU est lancé plus longtemps (``warmup``), pour que le
+GPU soit chaud.
 
 Chaque programme a son chronomètre : ``Chrono`` pour le CPU, ``GpuChrono`` pour le
 GPU. On peut donc comparer un calcul NumPy et un noyau, sans les transferts.
@@ -13,7 +15,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
-from opp.chrono import Chrono, Stopwatch, Timing, format_duration, measure
+from opp.chrono import Chrono, Stopwatch, Timing, format_duration, measure, warm_up
 
 __all__ = ["Benchmark", "Candidate"]
 
@@ -25,6 +27,7 @@ class Candidate:
     name: str
     run: Callable[[], object]
     stopwatch: Stopwatch = field(default_factory=Chrono)
+    warmup: float = 0.0  # durée minimale des lancements non mesurés, en secondes
 
 
 class Benchmark:
@@ -41,7 +44,7 @@ class Benchmark:
         self._output(title)
         timings: list[Timing] = []
         for candidate in candidates:
-            candidate.run()  # pour la compilation
+            warm_up(candidate.run, candidate.warmup, candidate.stopwatch)
             timings.append(measure(candidate.run, self._tries,
                                    candidate.stopwatch, self._budget))
             speedup = timings[0].best / timings[-1].best

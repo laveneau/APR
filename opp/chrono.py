@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
-__all__ = ["Chrono", "Stopwatch", "Timing", "format_duration", "measure"]
+__all__ = ["Chrono", "Stopwatch", "Timing", "format_duration", "measure", "warm_up"]
 
 
 class Stopwatch(Protocol):
@@ -89,6 +89,19 @@ def measure(function: Callable[[], object], tries: int = 5,
         stopwatch.stop()
         samples.append(1e-3 * stopwatch.elapsed_milliseconds())
     return Timing(tuple(samples))
+
+
+def warm_up(function: Callable[[], object], seconds: float,
+            stopwatch: Stopwatch | None = None) -> None:
+    """Lance ``function`` en boucle pendant ``seconds`` secondes, et au moins une fois.
+
+    Le chronomètre attend la fin de chaque lancement : sans lui, on ne ferait
+    que remplir la file d'attente du GPU.
+    """
+    start = time.perf_counter()
+    measure(function, 1, stopwatch)
+    while time.perf_counter() - start < seconds:
+        measure(function, 1, stopwatch)
 
 
 def format_duration(seconds: float) -> str:

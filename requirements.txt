@@ -10,4 +10,4 @@ numpy
 pillow
 unigpu>=0.4
 unigpu[metal]>=0.4; sys_platform == "darwin"
-unipram
+unipram>=0.1

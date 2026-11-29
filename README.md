@@ -19,8 +19,9 @@ Les TP sont publiés au fur et à mesure, et parfois corrigés.
 
 Deux paquets indépendants sont utilisés :
 
-- `unipram` sert à tester des programmes PRAM (chapitres 2 et 3). Son simulateur
-  vérifie qu'ils respectent le modèle ;
+- [unipram](https://pypi.org/project/unipram/) sert à tester des programmes PRAM
+  (chapitres 2 et 3). Son simulateur vérifie qu'ils respectent le modèle. Sa
+  [documentation](https://laveneau.github.io/unipram/) est en français ;
 - [unigpu](https://pypi.org/project/unigpu/) sert à écrire des noyaux GPU en
   Python (chapitre 4). Son simulateur les exécute sans GPU.
 
