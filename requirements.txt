@@ -1,0 +1,13 @@
+# python -m pip install -r requirements.txt
+# Le simulateur de unigpu (device "sim") fonctionne partout. Pour un vrai GPU,
+# ajoutez l'option qui correspond à votre machine :
+#   unigpu[cuda]         carte NVIDIA (unigpu[cuda13] avec CUDA 13)
+#   unigpu[opencl]       carte AMD, Intel... (pilote OpenCL)
+# Pour les exemples du chapitre 5, ajoutez mpi4py, et une bibliothèque MPI :
+#   mpich                macOS et Linux
+#   impi-rt              Windows
+numpy
+pillow
+unigpu>=0.4
+unigpu[metal]>=0.4; sys_platform == "darwin"
+unipram

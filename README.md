@@ -1,0 +1,83 @@
+# Algorithmique parallèle et répartie
+
+Le cours
+[Algorithmique parallèle et répartie](https://formations.univ-poitiers.fr/fr/index/master-XB/master-XB/master-informatique-JAJEEY0P/parcours-conception-logicielle-JAJEG53Q/algorithmique-parallele-et-repartie-KZRA9TIN.html)
+(APR) du Master 1 informatique de l'université de Poitiers : threads, PRAM,
+patrons parallèles, GPU et MPI, en Python.
+
+## Contenu
+
+| Dossier | Contenu |
+|:--------|:--------|
+| `pdf/` | Les cinq chapitres du cours |
+| `cours/` | Les programmes des chapitres |
+| `opp/` | Les outils et les patrons utilisés par ces programmes |
+| `tp/` | Les sujets de TP, avec leur code, leurs tests et leurs benchmarks |
+| `colab/` | Les exemples GPU du chapitre 4, à lancer sur Google Colab |
+
+Les TP sont publiés au fur et à mesure, et parfois corrigés.
+
+Deux paquets indépendants sont utilisés :
+
+- `unipram` sert à tester des programmes PRAM (chapitres 2 et 3). Son simulateur
+  vérifie qu'ils respectent le modèle ;
+- [unigpu](https://pypi.org/project/unigpu/) sert à écrire des noyaux GPU en
+  Python (chapitre 4). Son simulateur les exécute sans GPU.
+
+## Installation
+
+Il faut Python 3.12 ou plus récent.
+
+```
+python -m venv .venv
+source .venv/bin/activate   # Windows : .venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+Le fichier `requirements.txt` indique ce qu'il faut ajouter pour votre GPU ou
+pour MPI.
+
+## Lancer les programmes du cours
+
+Lancez-les depuis la racine du dépôt, par exemple :
+
+```
+python -m cours.cours2.trois_machines
+python -m cours.cours4.premiers_noyaux --device sim
+mpiexec -n 4 python -m cours.cours5.hello_mpi
+```
+
+## Faire les TP
+
+Chaque dossier `tp/TPn` est indépendant : il contient le sujet (`TPn.pdf`) et
+tout le code nécessaire. **Copiez-le dans votre dossier de travail**, hors de ce
+dépôt : `git pull` pourra ainsi ajouter les nouveaux TP et les corrections sans
+toucher à votre code. Installez-y les paquets de son `requirements.txt`, puis
+suivez le sujet.
+
+```
+python -m pytest            # votre programme est-il juste ?
+python benchmark.py         # est-il efficace ?
+```
+
+## Utiliser un GPU NVIDIA avec Google Colab
+
+Sans GPU NVIDIA, écrivez votre code sur votre machine, avec son GPU ou le
+simulateur d'unigpu. Testez-le ensuite avec CUDA sur
+[Google Colab](https://colab.research.google.com) :
+
+- chaque TP sur GPU contient un notebook, `colab.ipynb`, et le sujet explique
+  comment l'utiliser ;
+- `colab/Cours4.ipynb` lance les exemples du chapitre 4.
+
+## Vos solutions
+
+**Ne publiez pas vos solutions.** Une copie (*fork*) d'un dépôt public est
+publique elle aussi. Si vous utilisez git pour les TP, créez plutôt un dépôt
+**privé**.
+
+## Licences
+
+- Le code, y compris celui des PDF, est sous [licence MIT](LICENSE.md).
+- Le cours et les sujets de TP sont sous licence
+  [CC BY-NC-SA 4.0](LICENSE-TEXTES.md).
