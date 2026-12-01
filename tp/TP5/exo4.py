@@ -1,6 +1,6 @@
 """Exercice 4 : SCATTER, pour mélanger les tuiles d'une image.
 
-    python exo4.py --image photo.ppm --output resultat.png
+    python exo4.py --image images/cypres.jpg --output resultat.png
 """
 
 from __future__ import annotations

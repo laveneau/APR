@@ -1,6 +1,6 @@
 """Exercice 7 : (bonus) la méthode AHE.
 
-    python exo7.py --image photo.ppm --strength 2 --output resultat.png
+    python exo7.py --image images/gorge.jpg --strength 2 --output resultat.png
 """
 
 from __future__ import annotations

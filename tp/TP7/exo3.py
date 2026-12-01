@@ -1,6 +1,6 @@
 """Exercice 3 : une réduction par warp, puis la fusion des warps.
 
-    python exo3.py --image photo.ppm --output resultat.png
+    python exo3.py --image images/cypres.jpg --output resultat.png
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 Le lanceur compare plusieurs formes de blocs, toutes de 256 threads :
 
-    python exo2.py --image photo.ppm --scale 4 --size 3
+    python exo2.py --image images/cypres.jpg --scale 4 --size 3
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Exercice 6 : (bonus) l'égalisation sans calculer H ni S.
 
-    python exo6.py --image photo.ppm --output resultat.png
+    python exo6.py --image images/portrait.jpg --output resultat.png
 """
 
 from __future__ import annotations

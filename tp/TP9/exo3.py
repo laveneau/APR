@@ -1,6 +1,6 @@
 """Exercice 3 : un histogramme par bloc, en mémoire partagée.
 
-    python exo3.py --image photo.ppm --blocks 64 1024 16384
+    python exo3.py --image images/portrait.jpg --blocks 64 1024 16384
 """
 
 from __future__ import annotations

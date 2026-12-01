@@ -1,6 +1,6 @@
 """Exercice 5 : l'égalisation complète, en enchaînant des patrons.
 
-    python exo5.py --image photo.ppm --output resultat.png
+    python exo5.py --image images/portrait.jpg --output resultat.png
 """
 
 from __future__ import annotations

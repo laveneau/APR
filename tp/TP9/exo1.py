@@ -1,6 +1,6 @@
 """Exercice 1 : de RGB à HSV, avec trois tableaux résultats.
 
-    python exo1.py --image photo.ppm --output valeur.png
+    python exo1.py --image images/portrait.jpg --output valeur.png
 """
 
 from __future__ import annotations

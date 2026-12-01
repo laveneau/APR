@@ -1,6 +1,6 @@
 """Exercice 2 : moins de threads, chacun avec des valeurs consécutives.
 
-    python exo2.py --image photo.ppm --output resultat.png
+    python exo2.py --image images/cypres.jpg --output resultat.png
 """
 
 from __future__ import annotations

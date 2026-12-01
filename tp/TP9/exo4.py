@@ -1,6 +1,6 @@
 """Exercice 4 : la table de l'égalisation, avec un SCAN dans un seul bloc.
 
-    python exo4.py --image photo.ppm --output table.png
+    python exo4.py --image images/portrait.jpg --output table.png
 """
 
 from __future__ import annotations

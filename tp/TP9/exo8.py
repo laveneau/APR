@@ -1,6 +1,6 @@
 """Exercice 8 : (bonus) la méthode WHE.
 
-    python exo8.py --image photo.ppm --strength 100 --output resultat.png
+    python exo8.py --image images/gorge.jpg --strength 100 --output resultat.png
 """
 
 from __future__ import annotations

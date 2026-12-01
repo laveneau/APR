@@ -1,6 +1,6 @@
 """Exercice 3 : filtre séparable, en deux passes.
 
-    python exo3.py --image photo.ppm --scale 4 --size 9
+    python exo3.py --image images/cypres.jpg --scale 4 --size 9
 """
 
 from __future__ import annotations

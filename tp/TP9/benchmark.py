@@ -2,7 +2,7 @@
 
     python benchmark.py
     python benchmark.py --width 8192 --height 8192
-    python benchmark.py --image photo.ppm
+    python benchmark.py --image images/portrait.jpg
 
 La durée du GPU ne compte ni la compilation ni les transferts de l'image. Elle
 compte l'allocation des tableaux temporaires. Sur le simulateur (sim), les durées

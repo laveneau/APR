@@ -1,6 +1,6 @@
 """Exercice 1 : filtre d'image, avec une grille à une dimension.
 
-    python exo1.py --image photo.ppm --filter contours --output resultat.png
+    python exo1.py --image images/cypres.jpg --filter contours --output resultat.png
 """
 
 from __future__ import annotations

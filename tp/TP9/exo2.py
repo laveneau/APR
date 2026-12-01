@@ -1,6 +1,6 @@
 """Exercice 2 : un histogramme avec des opérations atomiques en mémoire globale.
 
-    python exo2.py --image photo.ppm --output histogramme.png
+    python exo2.py --image images/portrait.jpg --output histogramme.png
 """
 
 from __future__ import annotations

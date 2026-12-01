@@ -1,6 +1,6 @@
 """Exercice 1 : MAP unaire, avec un filtre sépia.
 
-    python exo1.py --image photo.ppm --output resultat.png
+    python exo1.py --image images/cypres.jpg --output resultat.png
 """
 
 from __future__ import annotations

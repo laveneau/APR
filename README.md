@@ -82,3 +82,8 @@ publique elle aussi. Si vous utilisez git pour les TP, créez plutôt un dépôt
 - Le code, y compris celui des PDF, est sous [licence MIT](LICENSE.md).
 - Le cours et les sujets de TP sont sous licence
   [CC BY-NC-SA 4.0](LICENSE-TEXTES.md).
+- Les images des TP viennent d'autres sources. Leur origine et leur licence sont
+  dans le fichier `LICENSE.md` de leur dossier : `images/` pour les
+  [TP 5](tp/TP5/images/LICENSE.md), [TP 6](tp/TP6/images/LICENSE.md),
+  [TP 7](tp/TP7/images/LICENSE.md) et [TP 9](tp/TP9/images/LICENSE.md), et
+  `mnist/` pour le [TP 10](tp/TP10/mnist/LICENSE.md).
