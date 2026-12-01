@@ -15,7 +15,7 @@ patrons parallèles, GPU et MPI, en Python.
 | `tp/` | Les sujets de TP, avec leur code, leurs tests et leurs benchmarks |
 | `colab/` | Les exemples GPU du chapitre 4, à lancer sur Google Colab |
 
-Les TP sont publiés au fur et à mesure, et parfois corrigés.
+Les TP sont parfois corrigés en cours d'année.
 
 Deux paquets indépendants sont utilisés :
 
@@ -53,8 +53,7 @@ mpiexec -n 4 python -m cours.cours5.hello_mpi
 
 Chaque dossier `tp/TPn` est indépendant : il contient le sujet (`TPn.pdf`) et
 tout le code nécessaire. **Copiez-le dans votre dossier de travail**, hors de ce
-dépôt : `git pull` pourra ainsi ajouter les nouveaux TP et les corrections sans
-toucher à votre code. Installez-y les paquets de son `requirements.txt`, puis
+dépôt : `git pull` pourra ainsi mettre les TP à jour sans toucher à votre code. Installez-y les paquets de son `requirements.txt`, puis
 suivez le sujet.
 
 ```
