@@ -1,0 +1,11 @@
+# Le maximum, par sauts doublants, en EREW.
+
+def maximum(M):
+    n = len(M)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            aux = M[i + jump]       # seul le PE i lit cette case
+            M[i] = max(M[i], aux)   # seul le PE i lit M[i]
+        jump *= 2
+    return M[0]

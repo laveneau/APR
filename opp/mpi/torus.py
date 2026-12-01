@@ -92,6 +92,7 @@ class Torus:
     def _ring(
         self, direction: TorusDirection
     ) -> tuple[BidirRing, Direction]:
+        """L'anneau qui va dans cette direction, et son sens."""
         axis, ring_direction = direction.value
         return self._rings[axis], ring_direction
 
@@ -112,11 +113,13 @@ class Torus:
     def isend(
         self, message: Any, direction: TorusDirection, tag: int = 0
     ) -> MPI.Request:
+        """Commence un envoi au voisin qui est dans cette direction."""
         ring, ring_direction = self._ring(direction)
         return ring.isend(message, tag, ring_direction)
 
     def irecv(
         self, message: Any, direction: TorusDirection, tag: int = 0
     ) -> MPI.Request:
+        """Commence une réception depuis cette direction."""
         ring, ring_direction = self._ring(direction)
         return ring.irecv(message, tag, ring_direction)

@@ -1,0 +1,11 @@
+# Exercice 4, variante 1 : le maximum, par sauts doublants, en CREW (chapitre 2).
+# Cette variante est fournie.
+
+def maximum(M):
+    n = len(M)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            M[i] = max(M[i], M[i + jump])
+        jump *= 2
+    return M[0]

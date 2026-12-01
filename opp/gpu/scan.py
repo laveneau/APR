@@ -46,6 +46,7 @@ class InclusiveScan(Pattern):
     @cache
     def kernel(functor: Callable[[Any, Any], Any], dtype: np.dtype
     ) -> Any:
+        """Les noyaux des étapes 1 (scan des blocs) et 3 (décalages)."""
         op = device_function(functor)
 
         @gpu.jit
@@ -101,6 +102,7 @@ class InclusiveScan(Pattern):
         return result
 
     def _scan(self, data: Any, result: Any, stream: Any) -> None:
+        """Fait les trois étapes ; la deuxième est récursive."""
         scan_per_block, add_offsets = self.kernel(
             self.functor, data.dtype
         )
@@ -138,6 +140,8 @@ class ExclusiveScan(Pattern):
     @staticmethod
     @cache
     def kernel() -> Any:
+        """Le noyau qui décale les valeurs d'une case vers la droite."""
+
         @gpu.jit
         def shift_right(data, shifted, nil):
             i = gpu.grid(1)
@@ -149,6 +153,11 @@ class ExclusiveScan(Pattern):
     def __call__(
         self, data: Any, nil: Any, result: Any = None, stream: Any = 0
     ) -> Any:
+        """Calcule le scan exclusif de ``data``.
+
+        :param nil: l'élément neutre, première valeur du résultat.
+        :param result: s'il n'est pas donné, il est créé.
+        """
         data = as_device(data).ravel()
         if result is None:
             result = gpu.device_array(data.size, data.dtype)

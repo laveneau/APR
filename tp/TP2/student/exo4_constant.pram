@@ -1,0 +1,6 @@
+# Exercice 4, variante 4 : le maximum en temps constant, avec n² PE (CRCW consistant).
+#
+# Retourne le maximum de M.
+
+def maximum(M):
+    pass

@@ -1,0 +1,11 @@
+# La copie d'une valeur dans n cases (EREW).
+
+def broadcast(value, n):
+    copies = array(n)
+    copies[0] = value
+    filled = 1
+    while filled < n:
+        for i in range(filled, min(2 * filled, n)) IN PARALLEL:
+            copies[i] = copies[i - filled]
+        filled *= 2
+    return copies

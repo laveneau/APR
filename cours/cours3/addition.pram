@@ -1,0 +1,17 @@
+# L'addition de deux nombres binaires, bit de poids faible en tête
+# (EREW si scan l'est).
+
+def add_binary(A, B, carry, scan):
+    n = len(A)
+    state = array(n, None)              # None : propage la retenue
+    for i in range(n) IN PARALLEL:
+        if A[i] == B[i]:
+            state[i] = A[i]             # 1 : en crée une, 0 : l'arrête
+    scan(state, carry)
+    result = array(n + 1, 0)
+    for i in range(n) IN PARALLEL:
+        if state[i] == 1:
+            result[i + 1] = 1           # la retenue de la position i
+    for i in range(n) IN PARALLEL:
+        result[i] = (A[i] + B[i] + result[i]) % 2
+    return result

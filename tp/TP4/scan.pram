@@ -1,0 +1,11 @@
+# Le SCAN du chapitre 3, en EREW (fourni).
+
+def scan(Y, op):
+    n = len(Y)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            tmp = Y[i]
+            tmp = op(tmp, Y[i + jump])
+            Y[i + jump] = tmp
+        jump *= 2

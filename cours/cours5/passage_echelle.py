@@ -52,6 +52,7 @@ class PiWorkload(Workload[float]):
     CHUNK = 1 << 16
 
     def run(self) -> float:
+        """Additionne les rectangles de ce processus, puis réduit."""
         rank, p = self.comm.Get_rank(), self.comm.Get_size()
         start, end, total = rank * self.size // p, (rank + 1) * self.size // p, 0.0
         for first in range(start, end, self.CHUNK):
@@ -60,6 +61,7 @@ class PiWorkload(Workload[float]):
         return self.comm.allreduce(total) / self.size
 
     def is_correct(self, result: float) -> bool:
+        """Compare le résultat à pi."""
         return abs(result - np.pi) < 1e-9
 
 
@@ -75,11 +77,13 @@ class MatrixVectorWorkload(Workload[np.ndarray]):
         self.x_block = self.x[self.ring.rank * r:(self.ring.rank + 1) * r].copy()
 
     def run(self) -> np.ndarray:
+        """Multiplie avec l'anneau s'il y a plusieurs processus."""
         if self.ring.size == 1:
             return self.rows @ self.x
         return RingMatrixVector()(self.ring, self.rows, self.x_block)
 
     def is_correct(self, result: np.ndarray) -> bool:
+        """Compare au produit fait par NumPy."""
         return np.allclose(result, self.rows @ self.x)
 
 
@@ -94,6 +98,7 @@ class ProductWorkload(Workload[np.ndarray]):
         self.a, self.b = rng.random((self.block, self.block)), rng.random((self.block, self.block))
 
     def run(self) -> np.ndarray:
+        """Multiplie avec Cannon s'il y a plusieurs processus."""
         if self.torus.width == 1:
             return self.a @ self.b
         return CannonProduct()(self.torus, self.a, self.b)
@@ -107,6 +112,7 @@ class ProductWorkload(Workload[np.ndarray]):
         return result
 
     def is_correct(self, result: np.ndarray) -> bool:
+        """Vérifie le produit avec un vecteur au hasard."""
         # test de Freivalds : C x = A (B x), sans refaire tout le produit
         x = np.random.default_rng(0).random(self.size)
         return np.allclose(self._times(result, x), self._times(self.a, self._times(self.b, x)))
@@ -130,6 +136,7 @@ def measure(workload: Workload[R], repeat: int) -> tuple[float, bool]:
 
 
 def main() -> None:
+    """Mesure un calcul pour plusieurs tailles de données."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("workload", choices=WORKLOADS)
     parser.add_argument("--sizes", type=int, nargs="+", default=[1020, 2052, 4092],

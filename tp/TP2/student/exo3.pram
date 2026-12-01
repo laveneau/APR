@@ -1,0 +1,6 @@
+# Exercice 3 : deux tableaux de même taille sont-ils égaux ? En CRCW consistant.
+#
+# Retourne True s'ils sont égaux, et False sinon.
+
+def equal(A, B):
+    pass

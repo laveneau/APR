@@ -36,6 +36,7 @@ class SimpleBroadcast(Broadcast):
     def __call__(
         self, ring: Ring, root: int, buffer: np.ndarray
     ) -> None:
+        """Chaque processus passe le message au suivant."""
         if ring.rank != root:
             ring.recv(buffer)
         # le dernier ne renvoie pas le message à root
@@ -53,6 +54,7 @@ class PipelinedBroadcast(Broadcast):
     def __call__(
         self, ring: Ring, root: int, buffer: np.ndarray
     ) -> None:
+        """Reçoit un paquet pendant qu'il envoie le précédent."""
         if not buffer.flags.c_contiguous:
             raise ValueError(
                 "PipelinedBroadcast : le tableau doit être contigu"
@@ -132,6 +134,7 @@ class SumReduce:
     def __call__(
         self, ring: Ring, root: int, values: np.ndarray
     ) -> np.ndarray | None:
+        """Retourne la somme chez ``root``, et ``None`` ailleurs."""
         total = values.copy()
         # le processus root + 1 commence sans recevoir
         if ring.previous != root:
@@ -145,6 +148,7 @@ class SumReduce:
 
 
 def main() -> None:
+    """Compare les deux diffusions."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--size", type=int, default=10_000_000, help="nombre d'entiers"

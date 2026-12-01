@@ -56,9 +56,11 @@ class GpuChrono:
         self._stop = gpu.event()
 
     def start(self) -> None:
+        """Enregistre l'instant du début dans la file du GPU."""
         self._start.record(self._stream)
 
     def stop(self) -> None:
+        """Enregistre l'instant de fin dans la file du GPU."""
         self._stop.record(self._stream)
 
     def elapsed_milliseconds(self) -> float:

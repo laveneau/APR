@@ -1,0 +1,10 @@
+# La réduction en arbre (EREW).
+
+def reduce(X, op):
+    n = len(X)
+    jump = 1
+    while jump < n:
+        for i in range(0, n - jump, 2 * jump) IN PARALLEL:
+            X[i] = op(X[i], X[i + jump])
+        jump *= 2
+    return X[0]

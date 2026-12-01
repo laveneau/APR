@@ -8,6 +8,6 @@
 #   impi-rt              Windows
 numpy
 pillow
-unigpu>=0.4
-unigpu[metal]>=0.4; sys_platform == "darwin"
-unipram>=0.1
+unigpu>=0.5
+unigpu[metal]>=0.5; sys_platform == "darwin"
+unipram>=0.2

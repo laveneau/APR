@@ -1,0 +1,7 @@
+# Le maximum en CRCW fusion, avec max.
+
+def maximum(X):
+    result = None
+    for i in range(len(X)) IN PARALLEL:
+        result = X[i]               # n écritures, fusionnées par max
+    return result

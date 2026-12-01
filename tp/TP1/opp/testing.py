@@ -26,5 +26,5 @@ def verify(build: Callable[[Callable[[str], None]], Exercise[StudentWork]], *opt
     exercise = build(messages.append)
     configure(exercise, options)
     if not exercise.student.is_implemented():
-        pytest.skip(f"l'exercice {exercise.name} n'est pas encore écrit")
+        pytest.skip(exercise.unwritten())
     assert exercise.evaluate(verbose=False), "\n".join(messages)

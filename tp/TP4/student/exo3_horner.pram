@@ -1,0 +1,6 @@
+# Exercice 3, variante 1 : un polynôme avec le schéma de Horner, sur un seul PE.
+#
+# Retourne A[0] + A[1] x + ... + A[n-1] x^(n-1).
+
+def polynomial(A, x):
+    pass

@@ -6,14 +6,37 @@
 from __future__ import annotations
 
 import threading
+from typing import Protocol
 
 from opp.concurrency import SlowNumber
 from opp.exercise import run_as_script
-from pi_exercise import PiExercise
+from pi_exercise import PiExercise, PiWork
+
+
+class Monitor(Protocol):
+    """Un total partagé, écrit par l'étudiant."""
+
+    def add(self, value: float, /) -> None:
+        """Ajoute ``value`` au total."""
+
+    def get(self) -> float:
+        """Retourne le total."""
+
+
+class MonitorWork(PiWork, Protocol):
+    """Un calcul de pi qui utilise un moniteur."""
+
+    def create_monitor(self) -> Monitor:
+        """Crée un moniteur dont le total est nul."""
 
 
 class Exercise4(PiExercise):
+    """Un calcul de pi, avec un moniteur qui est aussi vérifié tout seul."""
+
+    student: MonitorWork
+
     def check(self) -> bool:
+        """Vérifie le calcul, puis le moniteur."""
         return super().check() and self.check_monitor(8)
 
     def check_monitor(self, nb_threads: int) -> bool:

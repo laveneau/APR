@@ -1,0 +1,7 @@
+# Exercice 2, variante 2 : la somme des voisines en EREW.
+#
+# Le résultat est celui de la variante 1. À chaque pas, un PE ne lit qu'une
+# case de X.
+
+def neighbours(X):
+    pass

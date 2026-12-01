@@ -31,6 +31,7 @@ def thread_counts() -> list[int]:
 
 
 def main() -> None:
+    """Mesure chaque exercice écrit, pour plusieurs nombres de threads."""
     parser = argparse.ArgumentParser(description="Benchmark du TP 1")
     parser.add_argument("--terms", type=int, default=1 << 21, help="termes du calcul de pi")
     parser.add_argument("--end", type=int, default=50_000, help="fin de l'intervalle (exercice 5)")

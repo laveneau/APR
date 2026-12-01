@@ -1,0 +1,12 @@
+# Exercice 2 : le scan de Blelloch, au travail en O(n) (EREW).
+#
+# Remplace Y par son scan, sur place. Ne retourne rien. La taille de Y est une
+# puissance de 2, et neutral est l'élément neutre de op.
+
+def scan(Y, op, neutral):
+    # 1. la copie de Y dans un nouveau tableau X
+    # 2. la montée
+    # 3. la racine reçoit neutral
+    # 4. la descente
+    # 5. l'ajout de X
+    pass

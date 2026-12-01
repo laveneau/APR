@@ -1,0 +1,17 @@
+# Le SCAN avec p PE, qui traitent chacun un bloc (EREW si scan l'est).
+
+def block_scan(Y, p, op, scan):
+    n = len(Y)
+    size = (n + p - 1) // p
+    blocks = (n + size - 1) // size
+    totals = array(blocks)
+    for pe in range(blocks) IN PARALLEL:
+        end = min((pe + 1) * size, n)
+        for k in range(pe * size + 1, end):
+            Y[k] = op(Y[k - 1], Y[k])
+        totals[pe] = Y[end - 1]
+    scan(totals, op)
+    for pe in range(1, blocks) IN PARALLEL:
+        before = totals[pe - 1]
+        for k in range(pe * size, min((pe + 1) * size, n)):
+            Y[k] = op(before, Y[k])

@@ -1,0 +1,6 @@
+# Exercice 4, variante 3 : le maximum, par une réduction en arbre (EREW).
+#
+# Retourne le maximum de M. Le travail est en O(n).
+
+def maximum(M):
+    pass

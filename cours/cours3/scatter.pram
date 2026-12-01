@@ -1,0 +1,8 @@
+# Le patron SCATTER (EREW si index est une permutation).
+
+def scatter(X, index):
+    n = len(X)
+    Y = array(n)
+    for i in range(n) IN PARALLEL:
+        Y[index[i]] = X[i]
+    return Y

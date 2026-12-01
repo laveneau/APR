@@ -8,7 +8,7 @@ from pi_exercise import PiExercise
 
 
 class Exercise3(PiExercise):
-    pass
+    """Un calcul de pi, avec un verrou."""
 
 
 if __name__ == "__main__":

@@ -23,7 +23,10 @@ from typing import Any, Generic, TypeVar
 
 from opp.chrono import Timing, measure
 
-__all__ = ["Exercise", "StudentWork", "configure", "main", "run_as_script"]
+__all__ = ["NOT_WRITTEN", "Exercise", "StudentWork", "configure", "main", "run_as_script"]
+
+#: ce que dit un exercice qui n'est pas écrit (les tests reconnaissent ce texte)
+NOT_WRITTEN = "n'est pas encore implanté"
 
 
 class StudentWork(ABC):
@@ -58,7 +61,7 @@ class Exercise(ABC, Generic[W]):
     def evaluate(self, verbose: bool = True) -> bool:
         """Lance et vérifie l'exercice ; retourne ``True`` s'il semble fonctionner."""
         if not self.student.is_implemented():
-            self.say(f"L'exercice {self.name} n'est pas encore implanté...")
+            self.say(self.unwritten())
             return False
         if verbose:
             self.say(self.announcement())
@@ -66,6 +69,10 @@ class Exercise(ABC, Generic[W]):
         works = self.check()
         self.say(self.verdict(works))
         return works
+
+    def unwritten(self) -> str:
+        """Le message affiché si l'exercice n'est pas écrit."""
+        return f"L'exercice {self.name} {NOT_WRITTEN}..."
 
     def announcement(self) -> str:
         """Le message affiché avant de lancer l'exercice."""
@@ -88,6 +95,7 @@ class Exercise(ABC, Generic[W]):
     # ---- outils pour les sous-classes ----------------------------------------
 
     def say(self, message: str) -> None:
+        """Affiche un message, avec la fonction donnée au constructeur."""
         self._output(message)
 
     def time(self, function: Callable[[], object], tries: int = 5,

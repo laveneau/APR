@@ -1,0 +1,15 @@
+# Les points d'un relief visibles depuis l'altitude height
+# (EREW si scan l'est).
+
+def visible_points(H, height, scan):
+    n = len(H)
+    slope = array(n)
+    best = array(n)
+    for i in range(n) IN PARALLEL:
+        slope[i] = (H[i] - height) / (i + 1)
+        best[i] = slope[i]
+    scan(best, max)
+    visible = array(n, True)
+    for i in range(1, n) IN PARALLEL:
+        visible[i] = slope[i] > best[i - 1]
+    return visible

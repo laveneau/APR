@@ -32,6 +32,7 @@ SHARED = [1.0000001]  # un objet partagé par tous les threads
 
 
 def local(n: int) -> float:
+    """Chaque thread n'utilise que ses variables."""
     acc, x = 0.0, 1.0000001
     for _ in range(n):
         acc += x
@@ -39,6 +40,7 @@ def local(n: int) -> float:
 
 
 def shared(n: int) -> float:
+    """Chaque tour utilise un objet partagé."""
     acc = 0.0
     for _ in range(n):
         acc += SHARED[0]  # le même objet float pour tous les threads
@@ -46,6 +48,7 @@ def shared(n: int) -> float:
 
 
 def private(n: int) -> float:
+    """L'objet partagé n'est lu qu'une fois."""
     # une copie privée, faite une seule fois
     acc, x = 0.0, SHARED[0] + 0.0
     for _ in range(n):
@@ -67,6 +70,7 @@ def speedup(task: Callable[[int], float], nb_threads: int) -> float:
 
 
 def main() -> None:
+    """Affiche l'accélération de chaque calcul."""
     p = (
         int(sys.argv[1])
         if len(sys.argv) > 1

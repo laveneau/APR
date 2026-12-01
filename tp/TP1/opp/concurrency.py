@@ -12,7 +12,7 @@ import time
 __all__ = ["SlowNumber", "ThreadRecorder"]
 
 
-class SlowNumber:
+class SlowNumber(float):
     """Un nombre dont l'addition est lente.
 
     ``total += SlowNumber(x)`` lit ``total``, attend, puis écrit le résultat.
@@ -20,17 +20,18 @@ class SlowNumber:
     pendant l'attente : des additions sont perdues.
     """
 
-    def __init__(self, value: float, delay: float = 2e-3) -> None:
-        self.value, self.delay = value, delay
+    delay: float
 
-    def __add__(self, other: float | SlowNumber) -> float:
+    def __new__(cls, value: float, delay: float = 2e-3) -> SlowNumber:
+        number = super().__new__(cls, value)
+        number.delay = delay
+        return number
+
+    def __add__(self, other: float) -> float:
         time.sleep(self.delay)
-        return self.value + float(other)
+        return super().__add__(other)
 
     __radd__ = __add__
-
-    def __float__(self) -> float:
-        return self.value
 
 
 class ThreadRecorder:
@@ -44,6 +45,7 @@ class ThreadRecorder:
         self.simultaneous = True
 
     def visit(self) -> None:
+        """Enregistre le thread qui appelle, puis attend les autres."""
         with self._lock:
             self.threads.append(threading.current_thread())
         try:
@@ -52,7 +54,9 @@ class ThreadRecorder:
             self.simultaneous = False
 
     def uses_main_thread(self) -> bool:
+        """Vrai si le thread principal a fait une partie du travail."""
         return any(thread is threading.main_thread() for thread in self.threads)
 
     def all_finished(self) -> bool:
+        """Vrai si plus aucun des threads enregistrés ne s'exécute."""
         return not any(thread.is_alive() for thread in self.threads)

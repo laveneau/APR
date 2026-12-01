@@ -1,0 +1,8 @@
+# Exercice 3, variante 2 : un polynôme avec SCAN, MAP et REDUCE (EREW).
+#
+# Retourne A[0] + A[1] x + ... + A[n-1] x^(n-1). Les procédures scan et reduce
+# sont dans scan.pram et reduce.pram ; add et multiply sont des opérations :
+# scan(P, multiply), puis total = reduce(P, add).
+
+def polynomial(A, x, add, multiply, scan, reduce):
+    pass

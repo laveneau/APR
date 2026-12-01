@@ -30,6 +30,7 @@ def leibniz(first: int, step: int) -> float:
 
 
 def with_semaphore(pool: ThreadPool, nb_tasks: int) -> float:
+    """Un sémaphore compte les tâches finies."""
     results = [0.0] * nb_tasks
     done = Semaphore(0)
 
@@ -45,6 +46,7 @@ def with_semaphore(pool: ThreadPool, nb_tasks: int) -> float:
 
 
 def with_futures(pool: ThreadPool, nb_tasks: int) -> float:
+    """Chaque futur attend puis donne un résultat."""
     futures = [
         pool.push_task(lambda i=i: leibniz(i, nb_tasks))
         for i in range(nb_tasks)
@@ -53,6 +55,7 @@ def with_futures(pool: ThreadPool, nb_tasks: int) -> float:
 
 
 def main() -> None:
+    """Compare le calcul séquentiel et les deux versions parallèles."""
     nb_workers = os.cpu_count() or 1
     print(f"GIL actif : {gil_enabled()}")
     with Chrono() as chrono:

@@ -1,0 +1,6 @@
+# Exercice 1, variante 1 : le scan naïf (EREW).
+#
+# Remplace Y par son scan, sur place. Ne retourne rien.
+
+def scan(Y, op):
+    pass

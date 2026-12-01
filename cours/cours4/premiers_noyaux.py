@@ -15,11 +15,13 @@ import unigpu as gpu
 
 @gpu.jit
 def hello():
+    """Chaque thread affiche ses numéros."""
     print("thread", gpu.threadIdx.x, "du bloc", gpu.blockIdx.x)
 
 
 @gpu.jit
 def init_arrays(a, b):
+    """Chaque thread remplit une case de chaque tableau."""
     tid = gpu.threadIdx.x
     a[tid] = tid  # 0, 1, ..., 1023
     b[tid] = 1024 - tid  # 1024, 1023, ..., 1
@@ -27,12 +29,14 @@ def init_arrays(a, b):
 
 @gpu.jit
 def add_small(a, b, c):
+    """Additionne deux tableaux, avec un seul bloc."""
     tid = gpu.threadIdx.x  # un seul bloc : le numéro du thread suffit
     c[tid] = a[tid] + b[tid]
 
 
 @gpu.jit
 def add_large(a, b, c):
+    """Additionne deux tableaux, avec autant de blocs qu'il faut."""
     # c'est gpu.grid(1)
     i = gpu.blockIdx.x * gpu.blockDim.x + gpu.threadIdx.x
     if i < c.size:  # garde-fou : le dernier bloc déborde
@@ -64,6 +68,7 @@ def add_vectors(
 
 
 def main() -> None:
+    """Lance les exemples sur le GPU choisi."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--device", default=None, help="sim, metal, cuda, opencl..."

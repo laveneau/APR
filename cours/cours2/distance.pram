@@ -1,0 +1,18 @@
+# La distance de chaque cellule à la fin d'une liste (EREW).
+
+def distance(next):
+    n = len(next)
+    dist = array(n)
+    for i in range(n) IN PARALLEL:
+        dist[i] = 1
+    jump = 1
+    while jump < n:
+        for i in range(n) IN PARALLEL:
+            if next[i] is not None:
+                aux = dist[next[i]]
+                dist[i] = dist[i] + aux
+                aux = next[i]
+                aux = next[aux]
+                next[i] = aux
+        jump *= 2
+    return dist

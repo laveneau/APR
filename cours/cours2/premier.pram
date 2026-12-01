@@ -1,0 +1,16 @@
+# L'indice du premier vrai, ou None (CRCW consistant, n² PE).
+
+def first_one(bits):
+    n = len(bits)
+    is_first = array(n)
+    result = None
+    for i in range(n) IN PARALLEL:
+        is_first[i] = bits[i]
+    for i, j in product(range(n), range(n)) IN PARALLEL:
+        if j < i:
+            if bits[j]:
+                is_first[i] = False
+    for i in range(n) IN PARALLEL:
+        if is_first[i]:
+            result = i              # un seul PE écrit
+    return result

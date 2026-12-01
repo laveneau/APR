@@ -54,6 +54,7 @@ class Ring:
 
     @property
     def comm(self) -> MPI.Comm:
+        """Le communicateur de mpi4py, pour les appels directs."""
         return self.communicator.communicator
 
     def send(self, message: Any, tag: int = 0) -> None:
@@ -76,6 +77,7 @@ class Ring:
         return self.comm.Irecv(message, self.previous, tag)
 
     def barrier(self) -> None:
+        """Attend que tous les processus de l'anneau soient arrivés."""
         self.comm.Barrier()
 
 
@@ -87,40 +89,37 @@ class BidirRing(Ring):
     """
 
     def neighbour(self, direction: Direction) -> int:
+        """Le rang du voisin qui est dans cette direction."""
         return (
             self.next if direction is Direction.NEXT else self.previous
         )
 
     def send(
-        self,
-        message: Any,
-        tag: int = 0,
+        self, message: Any, tag: int = 0,
         direction: Direction = Direction.NEXT,
     ) -> None:
+        """Envoie un message au voisin choisi (bloquant)."""
         self.comm.Send(message, self.neighbour(direction), tag)
 
     def recv(
-        self,
-        message: Any,
-        tag: int = 0,
+        self, message: Any, tag: int = 0,
         direction: Direction = Direction.PREVIOUS,
     ) -> MPI.Status:
+        """Reçoit un message du voisin choisi (bloquant)."""
         status = MPI.Status()
         self.comm.Recv(message, self.neighbour(direction), tag, status)
         return status
 
     def isend(
-        self,
-        message: Any,
-        tag: int = 0,
+        self, message: Any, tag: int = 0,
         direction: Direction = Direction.NEXT,
     ) -> MPI.Request:
+        """Commence un envoi ; ``wait()`` attend sa fin."""
         return self.comm.Isend(message, self.neighbour(direction), tag)
 
     def irecv(
-        self,
-        message: Any,
-        tag: int = 0,
+        self, message: Any, tag: int = 0,
         direction: Direction = Direction.PREVIOUS,
     ) -> MPI.Request:
+        """Commence une réception ; ``wait()`` attend sa fin."""
         return self.comm.Irecv(message, self.neighbour(direction), tag)

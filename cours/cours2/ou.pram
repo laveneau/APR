@@ -1,0 +1,8 @@
+# Le OU logique de n booléens (CRCW consistant).
+
+def logical_or(bits):
+    result = False
+    for i in range(len(bits)) IN PARALLEL:
+        if bits[i]:
+            result = True           # la même valeur pour tous
+    return result

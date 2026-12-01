@@ -21,7 +21,8 @@ Deux paquets indépendants sont utilisés :
 
 - [unipram](https://pypi.org/project/unipram/) sert à tester des programmes PRAM
   (chapitres 2 et 3). Son simulateur vérifie qu'ils respectent le modèle. Sa
-  [documentation](https://laveneau.github.io/unipram/) est en français ;
+  [documentation](https://laveneau.github.io/unipram/) est en
+  anglais, comme ses messages d'erreur ;
 - [unigpu](https://pypi.org/project/unigpu/) sert à écrire des noyaux GPU en
   Python (chapitre 4). Son simulateur les exécute sans GPU.
 
@@ -43,8 +44,8 @@ pour MPI.
 Lancez-les depuis la racine du dépôt, par exemple :
 
 ```
-python -m cours.cours2.trois_machines
-python -m cours.cours4.premiers_noyaux --device sim
+python -m unipram cours/cours2/maximum_crew.pram "[3, 9, 4, 1]" --model CREW
+python -m cours.cours4.premiers_noyaux --device sim --size 10000
 mpiexec -n 4 python -m cours.cours5.hello_mpi
 ```
 

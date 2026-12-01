@@ -1,0 +1,14 @@
+# Le SCAN segmenté (EREW).
+# S contient le numéro de segment de chaque case.
+
+def segmented_scan(Y, S, op):
+    n = len(Y)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            s = S[i]
+            if s == S[i + jump]:
+                aux = Y[i]
+                aux = op(aux, Y[i + jump])
+                Y[i + jump] = aux
+        jump *= 2

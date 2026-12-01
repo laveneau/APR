@@ -1,0 +1,8 @@
+# Le patron GATHER (EREW si index est une permutation).
+
+def gather(X, index):
+    n = len(index)
+    Y = array(n)
+    for i in range(n) IN PARALLEL:
+        Y[i] = X[index[i]]
+    return Y

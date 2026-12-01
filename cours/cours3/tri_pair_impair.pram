@@ -1,0 +1,10 @@
+# Le tri pair-impair (EREW).
+
+def odd_even_sort(X):
+    n = len(X)
+    for stage in range(n):
+        for i in range(stage % 2, n - 1, 2) IN PARALLEL:
+            if X[i] > X[i + 1]:
+                aux = X[i]
+                X[i] = X[i + 1]
+                X[i + 1] = aux

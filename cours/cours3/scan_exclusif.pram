@@ -1,0 +1,7 @@
+# Le SCAN exclusif, à partir d'un SCAN inclusif (EREW si scan l'est).
+
+def exclusive_scan(Y, op, neutral, scan):
+    for i in range(len(Y) - 1) IN PARALLEL:
+        Y[i + 1] = Y[i]
+    Y[0] = neutral
+    scan(Y, op)

@@ -1,0 +1,10 @@
+# Le patron MAP avec p PE, qui traitent chacun un bloc (EREW).
+
+def block_map(X, p, f):
+    n = len(X)
+    size = (n + p - 1) // p
+    Y = array(n)
+    for pe in range(p) IN PARALLEL:
+        for i in range(pe * size, min((pe + 1) * size, n)):
+            Y[i] = f(X[i])
+    return Y

@@ -1,0 +1,19 @@
+# Le patron PARTITION : d'abord les valeurs pour lesquelles first vaut 1
+# (EREW si les deux scans le sont).
+
+def partition(X, first, add, scan, reverse_scan):
+    n = len(X)
+    head = array(n)
+    tail = array(n)
+    for i in range(n) IN PARALLEL:
+        head[i] = first[i]
+        tail[i] = 1 - first[i]
+    scan(head, add)
+    reverse_scan(tail, add)
+    Y = array(n)
+    for i in range(n) IN PARALLEL:
+        if first[i] == 1:
+            Y[head[i] - 1] = X[i]
+        else:
+            Y[n - tail[i]] = X[i]
+    return Y

@@ -19,6 +19,7 @@ LIMIT = 1 << 24
 
 
 def partial_sum(num: int, nb_threads: int, results: list[float]) -> None:
+    """Additionne un terme sur ``nb_threads``, à partir de ``num``."""
     acc = 0.0
     for n in range(num, LIMIT, nb_threads):
         acc += (-1.0) ** n / (2.0 * n + 1.0)
@@ -26,6 +27,7 @@ def partial_sum(num: int, nb_threads: int, results: list[float]) -> None:
 
 
 def evaluate(nb_threads: int) -> float:
+    """Calcule pi avec ``nb_threads`` threads."""
     results = [0.0] * nb_threads
     threads = [
         threading.Thread(
@@ -41,6 +43,7 @@ def evaluate(nb_threads: int) -> float:
 
 
 def main() -> None:
+    """Compare les durées avec un seul thread et avec plusieurs."""
     nb_threads = int(sys.argv[1]) if len(sys.argv) > 1 else 8
     print(f"GIL actif : {gil_enabled()}")
     for p in (1, nb_threads):

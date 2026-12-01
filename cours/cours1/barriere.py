@@ -26,12 +26,15 @@ from opp.threads import Barrier
 
 
 class Smoother:
+    """Deux tampons partagés par tous les threads, et une barrière."""
+
     def __init__(self, signal: np.ndarray, nb_threads: int) -> None:
         self.buffers = [signal.astype(float), signal.astype(float)]
         self.nb_threads = nb_threads
         self.barrier = Barrier(nb_threads)
 
     def run(self, rank: int, steps: int) -> None:
+        """Le travail du thread ``rank`` : son bloc, à chaque pas."""
         n = self.buffers[0].size
         first = rank * n // self.nb_threads
         last = (rank + 1) * n // self.nb_threads
@@ -46,12 +49,14 @@ class Smoother:
             self.barrier.arrive_and_wait()
 
     def result(self, steps: int) -> np.ndarray:
+        """Le tampon qui contient le signal après ``steps`` pas."""
         return self.buffers[steps % 2]
 
 
 def smooth(
     signal: np.ndarray, steps: int, nb_threads: int
 ) -> np.ndarray:
+    """Lisse ``signal`` pendant ``steps`` pas, sans le modifier."""
     smoother = Smoother(signal, nb_threads)
     threads = [
         threading.Thread(target=smoother.run, args=(rank, steps))

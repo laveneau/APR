@@ -37,6 +37,7 @@ from opp.gpu import (
 
 @gpu.jit
 def take_ticket(counter, tickets):
+    """Chaque thread prend un numéro différent."""
     i = gpu.grid(1)
     if i < tickets.size:
         tickets[i] = gpu.atomic.add(counter, 0, 1)  # l'ancienne valeur
@@ -44,6 +45,7 @@ def take_ticket(counter, tickets):
 
 @gpu.jit
 def atomic_sum(values, total):
+    """Tous les threads ajoutent leur valeur au même total."""
     i = gpu.grid(1)
     if i < values.size:
         gpu.atomic.add(total, 0, values[i])
@@ -51,6 +53,7 @@ def atomic_sum(values, total):
 
 @gpu.jit
 def block_atomic_sum(values, total):
+    """Additionne dans chaque bloc, puis entre les blocs."""
     partial = gpu.shared.array(1, np.int32)
     if gpu.threadIdx.x == 0:
         partial[0] = 0
@@ -66,14 +69,17 @@ def block_atomic_sum(values, total):
 
 
 def addition(a, b):
+    """L'opération de la réduction."""
     return a + b
 
 
 def to_bin(value):
+    """Le numéro de la case qui compte cette valeur."""
     return value  # un octet est déjà un numéro de case, entre 0 et 255
 
 
 def summed(kernel, values: gpu.DeviceArray, threads: int = 256) -> int:
+    """Lance un des deux noyaux, et retourne la somme."""
     total = gpu.to_device(np.zeros(1, np.int32))
     kernel[nb_blocks(values.size, threads), threads](values, total)
     return int(total.copy_to_host()[0])
@@ -92,13 +98,17 @@ def timed(
     return result, best
 
 
-def counts(
-    pattern: AtomicHistogram | Histogram, data: gpu.DeviceArray
-) -> np.ndarray:
+#: compte les valeurs d'un tableau ; le résultat est sur le GPU
+Counting = Callable[[gpu.DeviceArray], gpu.DeviceArray]
+
+
+def counts(pattern: Counting, data: gpu.DeviceArray) -> np.ndarray:
+    """Calcule l'histogramme, et le copie sur le CPU."""
     return pattern(data).copy_to_host()
 
 
 def compare_sums(size: int) -> None:
+    """Mesure les sommes pour plusieurs tailles de bloc."""
     values = gpu.to_device(np.ones(size, np.int32))
     for threads in (32, 256, 1024):
         for name, function in [
@@ -123,6 +133,7 @@ def compare_sums(size: int) -> None:
 
 
 def compare_histograms(size: int) -> None:
+    """Mesure les histogrammes, avec deux sortes de données."""
     rng = np.random.default_rng(0)
     for data_name, data in [
         ("uniformes", rng.integers(0, 256, size, np.uint8)),
@@ -130,7 +141,7 @@ def compare_histograms(size: int) -> None:
     ]:
         expected = np.bincount(data, minlength=256)
         device_data = gpu.to_device(data)
-        patterns = [
+        patterns: list[tuple[str, Counting]] = [
             (
                 f"atomique globale, {threads} threads",
                 AtomicHistogram(to_bin, 256, threads),
@@ -162,6 +173,7 @@ def compare_histograms(size: int) -> None:
 
 
 def main() -> None:
+    """Lance toutes les comparaisons sur le GPU choisi."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--device", default=None)
     parser.add_argument(

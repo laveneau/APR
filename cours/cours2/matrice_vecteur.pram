@@ -1,0 +1,18 @@
+# Le produit d'une matrice A, rangée ligne par ligne, et de X (CREW).
+
+def matrix_vector(A, X):
+    m = len(X)
+    n = len(A) // m
+    P = array(n * m)
+    for i, j in product(range(n), range(m)) IN PARALLEL:
+        P[i * m + j] = A[i * m + j] * X[j]  # n PE lisent X[j]
+    jump = 1
+    while jump < m:
+        for i, j in product(range(n),
+                            range(0, m - jump, 2 * jump)) IN PARALLEL:
+            P[i * m + j] = P[i * m + j] + P[i * m + j + jump]
+        jump *= 2
+    Y = array(n)
+    for i in range(n) IN PARALLEL:
+        Y[i] = P[i * m]
+    return Y

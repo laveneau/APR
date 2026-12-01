@@ -24,14 +24,20 @@ from typing import Any
 
 
 class Buffer(ABC):
-    @abstractmethod
-    def produce(self, item: Any) -> None: ...
+    """Un tampon borné entre des producteurs et des consommateurs."""
 
     @abstractmethod
-    def consume(self) -> Any: ...
+    def produce(self, item: Any) -> None:
+        """Dépose ``item`` ; attend s'il n'y a plus de place."""
+
+    @abstractmethod
+    def consume(self) -> Any:
+        """Retire le plus ancien ; attend si le tampon est vide."""
 
 
 class SemaphoreBuffer(Buffer):
+    """Un mutex, et deux sémaphores qui comptent."""
+
     def __init__(self, capacity: int) -> None:
         # accès exclusif au tampon
         self._mutex = threading.Semaphore(1)
@@ -40,12 +46,14 @@ class SemaphoreBuffer(Buffer):
         self._fifo: deque[Any] = deque()
 
     def produce(self, item: Any) -> None:
+        """Attend une place, puis dépose ``item``."""
         self._free.acquire()  # P(libres)
         with self._mutex:  # P(mutex) ... V(mutex)
             self._fifo.append(item)
         self._items.release()  # V(codes)
 
     def consume(self) -> Any:
+        """Attend un code, puis retire le plus ancien."""
         self._items.acquire()  # P(codes) d'abord !
         with self._mutex:
             item = self._fifo.popleft()
@@ -54,6 +62,8 @@ class SemaphoreBuffer(Buffer):
 
 
 class MonitorBuffer(Buffer):
+    """Un verrou, et une condition pour chaque attente."""
+
     def __init__(self, capacity: int) -> None:
         self._lock = threading.Lock()
         self._not_empty = threading.Condition(self._lock)
@@ -62,6 +72,7 @@ class MonitorBuffer(Buffer):
         self._capacity = capacity
 
     def produce(self, item: Any) -> None:
+        """Attend une place, puis dépose ``item``."""
         with self._lock:
             self._not_full.wait_for(
                 lambda: len(self._fifo) < self._capacity
@@ -70,6 +81,7 @@ class MonitorBuffer(Buffer):
             self._not_empty.notify()
 
     def consume(self) -> Any:
+        """Attend un code, puis retire le plus ancien."""
         with self._lock:
             self._not_empty.wait_for(lambda: len(self._fifo) > 0)
             item = self._fifo.popleft()

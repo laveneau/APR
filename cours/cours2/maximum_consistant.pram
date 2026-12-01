@@ -1,0 +1,15 @@
+# Le maximum en CRCW consistant, avec n² PE.
+
+def maximum(X):
+    n = len(X)
+    is_max = array(n)
+    result = None
+    for i in range(n) IN PARALLEL:
+        is_max[i] = True
+    for i, j in product(range(n), range(n)) IN PARALLEL:
+        if X[i] < X[j]:
+            is_max[i] = False       # une valeur plus grande existe
+    for i in range(n) IN PARALLEL:
+        if is_max[i]:
+            result = X[i]           # la même valeur pour tous
+    return result

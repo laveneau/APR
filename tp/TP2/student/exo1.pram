@@ -1,0 +1,6 @@
+# Exercice 1 : retourner un tableau, en EREW.
+#
+# Retourne un nouveau tableau Y, où Y[n - 1 - i] = X[i] pour chaque i.
+
+def reverse(X):
+    pass

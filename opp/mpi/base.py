@@ -26,8 +26,10 @@ class Communicator:
 
     @property
     def rank(self) -> int:
+        """Le rang de ce processus, à partir de 0."""
         return self.communicator.Get_rank()
 
     @property
     def size(self) -> int:
+        """Le nombre de processus."""
         return self.communicator.Get_size()

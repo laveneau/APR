@@ -15,11 +15,14 @@ __all__ = ["Chrono", "Stopwatch", "Timing", "format_duration", "measure", "warm_
 class Stopwatch(Protocol):
     """Un chronomètre, pour le CPU (:class:`Chrono`) ou le GPU (``GpuChrono``)."""
 
-    def start(self) -> None: ...
+    def start(self) -> None:
+        """Démarre la mesure."""
 
-    def stop(self) -> None: ...
+    def stop(self) -> None:
+        """Termine la mesure."""
 
-    def elapsed_milliseconds(self) -> float: ...
+    def elapsed_milliseconds(self) -> float:
+        """La durée mesurée, en millisecondes."""
 
 
 class Chrono:
@@ -30,15 +33,19 @@ class Chrono:
         self._stop = 0.0
 
     def start(self) -> None:
+        """Démarre la mesure."""
         self._start = time.perf_counter()
 
     def stop(self) -> None:
+        """Termine la mesure."""
         self._stop = time.perf_counter()
 
     def elapsed_seconds(self) -> float:
+        """La durée mesurée, en secondes."""
         return self._stop - self._start
 
     def elapsed_milliseconds(self) -> float:
+        """La durée mesurée, en millisecondes."""
         return 1e3 * self.elapsed_seconds()
 
     def __enter__(self) -> Chrono:
@@ -57,14 +64,17 @@ class Timing:
 
     @property
     def best(self) -> float:
+        """La plus petite durée, en secondes : la moins gênée par le reste de la machine."""
         return min(self.samples)
 
     @property
     def mean(self) -> float:
+        """La moyenne des durées, en secondes."""
         return statistics.fmean(self.samples)
 
     @property
     def stdev(self) -> float:
+        """L'écart-type des durées, en secondes (0 s'il n'y a qu'une mesure)."""
         return statistics.stdev(self.samples) if len(self.samples) > 1 else 0.0
 
     def __str__(self) -> str:
@@ -105,6 +115,7 @@ def warm_up(function: Callable[[], object], seconds: float,
 
 
 def format_duration(seconds: float) -> str:
+    """Écrit une durée en µs, en ms ou en s, selon sa taille."""
     if seconds < 1e-3:
         return f"{seconds * 1e6:.0f} µs"
     if seconds < 1:

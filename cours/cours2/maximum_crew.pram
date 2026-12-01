@@ -1,0 +1,10 @@
+# Le maximum, par sauts doublants, en CREW.
+
+def maximum(M):
+    n = len(M)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            M[i] = max(M[i], M[i + jump])
+        jump *= 2
+    return M[0]

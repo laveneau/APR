@@ -34,6 +34,7 @@ class Worker:
         self.thread = threading.Thread(target=self.run)
 
     def run(self) -> None:
+        """Prend puis rend les verrous ; abandonne après un délai."""
         taken: list[threading.Lock] = []
         try:
             for lock in self.locks:
@@ -59,17 +60,20 @@ def run(workers: Sequence[Worker]) -> bool:
 
 
 def crossed_order() -> bool:
+    """Chaque thread prend d'abord un verrou différent."""
     a, b = threading.Lock(), threading.Lock()
     return run([Worker("1", [a, b]), Worker("2", [b, a])])
 
 
 def same_order() -> bool:
+    """Les deux threads prennent les verrous dans le même ordre."""
     a, b = threading.Lock(), threading.Lock()
     ordered = sorted([a, b], key=id)  # un ordre total sur les verrous
     return run([Worker("1", ordered), Worker("2", ordered)])
 
 
 def main() -> None:
+    """Essaie les deux ordres."""
     print(f"ordre croisé : interblocage = {crossed_order()}")
     print(f"même ordre   : interblocage = {same_order()}")
 

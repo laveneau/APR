@@ -1,0 +1,27 @@
+# La fusion de deux tableaux triés, par co-rang (CREW).
+
+def merge(A, B):
+    n = len(A)
+    m = len(B)
+    C = array(n + m)
+    for i in range(n) IN PARALLEL:
+        low = 0
+        high = m
+        while low < high:
+            middle = (low + high) // 2
+            if B[middle] < A[i]:    # strictement plus petit
+                low = middle + 1
+            else:
+                high = middle
+        C[i + low] = A[i]
+    for j in range(m) IN PARALLEL:
+        low = 0
+        high = n
+        while low < high:
+            middle = (low + high) // 2
+            if A[middle] <= B[j]:   # plus petit ou égal
+                low = middle + 1
+            else:
+                high = middle
+        C[j + low] = B[j]
+    return C

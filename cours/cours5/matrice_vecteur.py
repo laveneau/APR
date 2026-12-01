@@ -23,6 +23,7 @@ class RingMatrixVector:
     def __call__(
         self, ring: Ring, rows: np.ndarray, x_block: np.ndarray
     ) -> np.ndarray:
+        """Retourne le bloc de ``y`` de ce processus."""
         r = x_block.size
         if rows.shape != (r, r * ring.size):
             raise ValueError("il faut r lignes de r * p valeurs")
@@ -41,6 +42,7 @@ class RingMatrixVector:
 
 
 def main() -> None:
+    """Vérifie le résultat, et affiche la durée du calcul."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--size", type=int, default=1000)
     options = parser.parse_args()

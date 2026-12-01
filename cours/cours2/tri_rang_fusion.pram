@@ -1,0 +1,12 @@
+# Le tri par rang en CRCW fusion, avec + (n² PE).
+
+def rank_sort(X):
+    n = len(X)
+    rank = array(n, 0)
+    Y = array(n)
+    for i, j in product(range(n), range(n)) IN PARALLEL:
+        if X[j] < X[i] or (X[j] == X[i] and j < i):
+            rank[i] = 1     # écritures fusionnées par +
+    for i in range(n) IN PARALLEL:
+        Y[rank[i]] = X[i]
+    return Y

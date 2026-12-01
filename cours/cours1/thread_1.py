@@ -4,14 +4,17 @@ import threading
 
 
 def foo() -> None:
+    """La tâche du premier thread."""
     print("I'm doing foo things ...")
 
 
 def bar(x: int) -> None:
+    """La tâche du second, avec un paramètre."""
     print(f"I'm doing bar({x}) things ...")
 
 
 def main() -> None:
+    """Lance les deux threads, puis attend qu'ils finissent."""
     print("main thread is launching foo and bar threads ...")
     first = threading.Thread(target=foo)  # foo()
     second = threading.Thread(target=bar, args=(0,))  # bar(0)

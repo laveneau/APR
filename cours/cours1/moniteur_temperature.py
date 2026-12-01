@@ -23,22 +23,28 @@ from enum import Enum
 
 
 class Scale(Enum):
+    """Une échelle de température."""
+
     KELVIN = "K"
     CELSIUS = "C"
     FAHRENHEIT = "F"
 
 
 class TemperatureMonitor:
+    """Une température et son échelle, toujours cohérentes."""
+
     def __init__(self, value: float, scale: Scale) -> None:
         self._lock = threading.Lock()
         self._changed = threading.Condition(self._lock)
         self._value, self._scale = value, scale
 
     def get(self) -> tuple[float, Scale]:
+        """La valeur et son échelle."""
         with self._lock:  # la valeur et l'échelle sont lues ensemble
             return self._value, self._scale
 
     def set(self, value: float, scale: Scale) -> None:
+        """Change la valeur et son échelle."""
         with self._lock:  # ... et modifiées ensemble
             self._value, self._scale = value, scale
             # signal : réveille les threads en attente

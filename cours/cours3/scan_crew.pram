@@ -1,0 +1,9 @@
+# Le SCAN de Hillis et Steele, en un pas parallèle par saut (CREW).
+
+def scan(Y, op):
+    n = len(Y)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            Y[i + jump] = op(Y[i], Y[i + jump])
+        jump *= 2

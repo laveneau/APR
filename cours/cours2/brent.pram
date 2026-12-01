@@ -1,0 +1,13 @@
+# La réduction de Brent, par blocs de size valeurs (EREW).
+
+def brent(X, size, op, reduce):
+    n = len(X)
+    blocks = (n + size - 1) // size
+    partial = array(blocks)
+    for pe in range(blocks) IN PARALLEL:
+        aux = X[pe * size]
+        for k in range(pe * size + 1, min((pe + 1) * size, n)):
+            aux = op(aux, X[k])
+        partial[pe] = aux
+    total = reduce(partial, op)
+    return total

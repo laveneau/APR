@@ -1,0 +1,7 @@
+# Exercice 2, variante 2 : supprimer les doublons d'un tableau trié (EREW).
+#
+# Retourne un nouveau tableau, sans les doublons. La procédure scan est dans
+# scan.pram, et add est l'addition : scan(position, add).
+
+def unique(X, add, scan):
+    pass

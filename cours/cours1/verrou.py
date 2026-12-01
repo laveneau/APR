@@ -31,6 +31,7 @@ import unigpu as gpu
 
 @gpu.jit(device=True)
 def lock(mutex):
+    """Attend que le verrou soit libre, et le prend."""
     # tant que le verrou était pris
     while gpu.atomic.cas(mutex, 0, 0, 1) != 0:
         pass
@@ -38,11 +39,13 @@ def lock(mutex):
 
 @gpu.jit(device=True)
 def unlock(mutex):
+    """Rend le verrou."""
     gpu.atomic.exch(mutex, 0, 0)  # remet 0 (libre)
 
 
 @gpu.jit
 def count_blocks(mutex, counter):
+    """Dans chaque bloc, le thread 0 ajoute 1 au compteur."""
     if gpu.threadIdx.x == 0:  # un seul thread par bloc !
         lock(mutex)
         # section critique : lecture...
@@ -52,6 +55,7 @@ def count_blocks(mutex, counter):
 
 
 def count_with_lock(nb_blocks: int, threads_per_block: int = 64) -> int:
+    """Lance ``nb_blocks`` blocs, et retourne le compteur."""
     mutex = gpu.to_device(np.zeros(1, np.int32))
     counter = gpu.to_device(np.zeros(1, np.int32))
     count_blocks[nb_blocks, threads_per_block](mutex, counter)
@@ -59,6 +63,7 @@ def count_with_lock(nb_blocks: int, threads_per_block: int = 64) -> int:
 
 
 def main() -> None:
+    """Vérifie qu'aucun bloc n'a été oublié."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--device", default=None, help="sim, metal, cuda, opencl"

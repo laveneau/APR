@@ -1,0 +1,14 @@
+# Le patron COMPACT : garde les valeurs pour lesquelles keep vaut 1
+# (EREW si scan l'est).
+
+def compact(X, keep, add, scan):
+    n = len(X)
+    position = array(n)
+    for i in range(n) IN PARALLEL:
+        position[i] = keep[i]
+    scan(position, add)
+    Y = array(position[n - 1])
+    for i in range(n) IN PARALLEL:
+        if keep[i] == 1:
+            Y[position[i] - 1] = X[i]
+    return Y

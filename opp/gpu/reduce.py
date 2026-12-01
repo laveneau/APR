@@ -56,6 +56,7 @@ class Reduce(Pattern):
     @cache
     def kernel(functor: Callable[[Any, Any], Any], dtype: np.dtype
     ) -> Any:
+        """Le noyau : chaque bloc réduit son segment, en arbre."""
         op = device_function(functor)
 
         @gpu.jit

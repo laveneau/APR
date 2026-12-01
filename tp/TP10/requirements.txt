@@ -1,0 +1,11 @@
+# python -m pip install -r requirements.txt
+# Le simulateur de unigpu (device "sim") fonctionne partout. Pour un vrai GPU,
+# ajoutez l'option qui correspond à votre machine :
+#   unigpu[cuda]         carte NVIDIA (unigpu[cuda13] avec CUDA 13)
+#   unigpu[opencl]       carte AMD, Intel... (pilote OpenCL)
+#   unigpu[opencl-cpu]   OpenCL sur le processeur (Linux x86_64, sans GPU)
+numpy
+pillow
+pytest
+unigpu>=0.5
+unigpu[metal]>=0.5; sys_platform == "darwin"

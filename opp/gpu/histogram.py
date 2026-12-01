@@ -48,6 +48,7 @@ class AtomicHistogram(Pattern):
     @staticmethod
     @cache
     def kernel(to_bin: Callable[[Any], int]) -> Any:
+        """Le noyau : une addition atomique par valeur."""
         bin_of = device_function(to_bin)
 
         @gpu.jit
@@ -59,6 +60,7 @@ class AtomicHistogram(Pattern):
         return histogram_global
 
     def __call__(self, values: Any, stream: Any = 0) -> Any:
+        """Calcule l'histogramme de ``values``, sur le GPU."""
         values = as_device(values).ravel()
         histogram = gpu.to_device(np.zeros(self.nb_bins, np.uint32))
         self.kernel(self.to_bin)[
@@ -111,6 +113,7 @@ class Histogram(Pattern):
     @staticmethod
     @cache
     def kernel(to_bin: Callable[[Any], int]) -> Any:
+        """Le noyau : chaque bloc remplit d'abord son histogramme."""
         bin_of = device_function(to_bin)
 
         @gpu.jit
@@ -140,6 +143,7 @@ class Histogram(Pattern):
         return histogram_per_block
 
     def __call__(self, values: Any, stream: Any = 0) -> Any:
+        """Calcule l'histogramme de ``values``, sur le GPU."""
         values = as_device(values).ravel()
         histogram = gpu.to_device(np.zeros(self.nb_bins, np.uint32))
         self.kernel(self.to_bin)[

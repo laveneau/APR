@@ -1,0 +1,9 @@
+# Une expression est-elle bien parenthésée ? D contient 1 pour chaque
+# « ( », -1 pour chaque « ) » et 0 ailleurs (EREW si scan et reduce le
+# sont).
+
+def well_formed(D, add, scan, reduce):
+    scan(D, add)                        # la profondeur
+    last = D[len(D) - 1]
+    lowest = reduce(D, min)
+    return last == 0 and lowest >= 0

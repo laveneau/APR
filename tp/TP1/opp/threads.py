@@ -133,6 +133,7 @@ class _JobQueue:
         self._closed = False
 
     def push(self, job: tuple[Future[Any], Callable[[], Any]]) -> None:
+        """Ajoute un travail et réveille un thread du pool."""
         with self._condition:
             if self._closed:
                 raise RuntimeError("le pool de threads est arrêté")
@@ -147,6 +148,7 @@ class _JobQueue:
             return self._jobs.popleft() if self._jobs else None
 
     def close(self) -> None:
+        """Refuse les nouveaux travaux et réveille tous les threads."""
         with self._condition:
             self._closed = True
             self._condition.notify_all()
@@ -192,6 +194,7 @@ class ThreadPool:
             worker.join()
 
     def _worker_loop(self) -> None:
+        """Chaque thread exécute des travaux jusqu'à l'arrêt."""
         while (job := self._jobs.pop()) is not None:
             future, task = job
             if not future.set_running_or_notify_cancel():

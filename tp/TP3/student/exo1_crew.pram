@@ -1,0 +1,6 @@
+# Exercice 1, variante 2 : le scan par sauts doublants (Hillis et Steele, CREW).
+#
+# Remplace Y par son scan, sur place. Ne retourne rien.
+
+def scan(Y, op):
+    pass

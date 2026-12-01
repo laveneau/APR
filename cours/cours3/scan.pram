@@ -1,0 +1,11 @@
+# Le SCAN de Hillis et Steele (EREW).
+
+def scan(Y, op):
+    n = len(Y)
+    jump = 1
+    while jump < n:
+        for i in range(n - jump) IN PARALLEL:
+            aux = Y[i]
+            aux = op(aux, Y[i + jump])
+            Y[i + jump] = aux
+        jump *= 2

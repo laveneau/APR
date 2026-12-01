@@ -1,0 +1,8 @@
+# Le maximum séquentiel.
+
+def maximum(X):
+    result = X[0]
+    for i in range(1, len(X)):
+        if result < X[i]:
+            result = X[i]
+    return result

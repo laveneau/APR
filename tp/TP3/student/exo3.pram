@@ -1,0 +1,10 @@
+# Exercice 3 : un scan avec p PE seulement (EREW).
+#
+# Remplace Y par son scan, sur place. Ne retourne rien. La procédure scan est
+# celle que vous avez écrite dans exo1_erew.pram : scan(T, op).
+
+def block_scan(Y, p, op, scan):
+    # 1. chaque PE fait le scan séquentiel de son bloc, et copie son total
+    # 2. le scan des totaux
+    # 3. chaque PE complète son bloc
+    pass

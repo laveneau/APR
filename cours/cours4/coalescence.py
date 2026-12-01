@@ -20,6 +20,7 @@ from opp.gpu import GpuChrono, nb_blocks
 
 @gpu.jit
 def copy_with_stride(source, destination, log_stride, log_rows):
+    """Chaque thread lit à ``stride`` cases du précédent."""
     i = gpu.grid(1)
     if i < destination.size:
         # j = (i % rows) * stride + i // rows, avec des puissances de 2 :
@@ -68,6 +69,7 @@ def bandwidth(size: int, stride: int, repeat: int = 10) -> float:
 
 
 def main() -> None:
+    """Mesure le débit pour plusieurs écarts entre les lectures."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--device", default=None)
     parser.add_argument("--size", type=int, default=1 << 24)

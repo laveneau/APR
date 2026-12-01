@@ -1,0 +1,7 @@
+# python -m pip install -r requirements.txt
+# mpich (ou Intel MPI sous Windows) contient aussi la commande mpiexec
+numpy
+pytest
+mpi4py
+mpich; sys_platform != "win32"
+impi-rt; sys_platform == "win32"

@@ -1,0 +1,6 @@
+# Exercice 1, variante 3 : le scan par sauts doublants, en EREW.
+#
+# Remplace Y par son scan, sur place. Ne retourne rien.
+
+def scan(Y, op):
+    pass

@@ -1,0 +1,6 @@
+# Exercice 1, variante 1 : les racines, en montant d'un père à la fois (CREW).
+#
+# Retourne un nouveau tableau root, où root[i] est la racine du nœud i.
+
+def roots(parent):
+    pass

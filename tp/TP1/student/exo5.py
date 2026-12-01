@@ -31,10 +31,17 @@ class TwinsMonitor:
 
 
 class TwinPrimes(StudentWork):
+    """Cherche des nombres premiers jumeaux avec plusieurs threads."""
+
     def is_implemented(self) -> bool:
+        """``True`` une fois l'exercice écrit."""
         return False
 
     def __call__(self, start: int, end: int, nb_threads: int) -> list[tuple[int, int]]:
-        # TODO : la liste triée des couples (n, n + 2) de nombres premiers,
-        # avec n entre start et end inclus
+        """Retourne la liste triée des couples (n, n + 2) de nombres premiers.
+
+        :param start: la plus petite valeur de n.
+        :param end: la plus grande valeur de n, incluse.
+        """
+        # TODO : lancer les threads, qui partagent les deux moniteurs
         return []

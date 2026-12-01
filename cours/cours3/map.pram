@@ -1,0 +1,8 @@
+# Le patron MAP : applique f à chaque valeur (EREW).
+
+def map(X, f):
+    n = len(X)
+    Y = array(n)
+    for i in range(n) IN PARALLEL:
+        Y[i] = f(X[i])
+    return Y

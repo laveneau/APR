@@ -1,0 +1,7 @@
+# Exercice 2, variante 1 : la somme des voisines en CREW, en un pas parallèle.
+#
+# Retourne un nouveau tableau Y, où Y[i] est la somme de X[i] et de ses deux
+# voisines. X est un anneau : X[0] et X[n - 1] sont voisines.
+
+def neighbours(X):
+    pass

@@ -1,0 +1,22 @@
+# Le tri bitonique (EREW). La taille de X est une puissance de 2.
+
+def bitonic_sort(X):
+    n = len(X)
+    block = 2
+    while block <= n:
+        distance = block // 2
+        while distance >= 1:
+            for start, k in product(range(0, n, 2 * distance),
+                                    range(distance)) IN PARALLEL:
+                if (start & block) == 0:
+                    low = start + k
+                    high = low + distance
+                else:
+                    high = start + k
+                    low = high + distance
+                if X[low] > X[high]:
+                    aux = X[low]
+                    X[low] = X[high]
+                    X[high] = aux
+            distance //= 2
+        block *= 2

@@ -1,0 +1,13 @@
+# Le REDUCE segmenté : un résultat par segment
+# (EREW si les algorithmes reçus le sont).
+
+def segmented_reduce(Y, S, op, add, scan, segmented_scan, compact):
+    n = len(Y)
+    segmented_scan(Y, S, op)
+    end = array(n, 1)                   # 1 : la fin d'un segment
+    for i in range(n - 1) IN PARALLEL:
+        s = S[i]
+        if s == S[i + 1]:
+            end[i] = 0
+    result = compact(Y, end, add, scan)
+    return result

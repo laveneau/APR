@@ -29,13 +29,15 @@ class Counter(ABC):
         self.value = 0
 
     @abstractmethod
-    def increment(self) -> None: ...
+    def increment(self) -> None:
+        """Ajoute 1 au compteur."""
 
 
 class UnsafeCounter(Counter):
     """Aucune protection : des incrémentations sont perdues."""
 
     def increment(self) -> None:
+        """Ajoute 1, sans exclusion mutuelle."""
         self.value += 1  # lire, ajouter 1, écrire : trois étapes
 
 
@@ -47,6 +49,7 @@ class LockedCounter(Counter):
         self._lock = threading.Lock()
 
     def increment(self) -> None:
+        """Ajoute 1, avec le verrou."""
         # acquire() ... release(), même en cas d'exception
         with self._lock:
             self.value += 1
@@ -71,6 +74,7 @@ def hammer(
 
 
 def main() -> None:
+    """Compare les deux compteurs."""
     # avec le GIL : changer de thread le plus souvent possible
     sys.setswitchinterval(1e-6)
     expected = 8 * 100_000

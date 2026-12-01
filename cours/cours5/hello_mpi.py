@@ -7,6 +7,7 @@ from mpi4py import MPI  # l'import démarre MPI
 
 
 def main() -> None:
+    """Chaque processus affiche son rang et sa machine."""
     comm = MPI.COMM_WORLD  # le groupe de tous les processus
     rank = comm.Get_rank()  # mon numéro, de 0 à size - 1
     size = comm.Get_size()  # le nombre de processus

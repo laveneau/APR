@@ -40,12 +40,16 @@ class ImageFilter(ABC):
 
 
 class NumpySepia(ImageFilter):
+    """Le filtre sur le CPU, avec NumPy."""
+
     def apply(self, image: np.ndarray) -> np.ndarray:
+        """Un produit de matrices pour toute l'image."""
         return np.minimum(image @ SEPIA.T, 255).astype(np.uint8)
 
 
 @gpu.jit
 def rgb_to_sepia(source, destination, nb_pixels):
+    """Un thread par pixel."""
     i = gpu.grid(1)
     # garde-fou : nb_pixels n'est pas un multiple de la taille des blocs
     if i < nb_pixels:
@@ -72,6 +76,7 @@ class GpuSepia(ImageFilter):
         self.timings: dict[str, float] = {}
 
     def apply(self, image: np.ndarray) -> np.ndarray:
+        """Copie l'image sur le GPU, la convertit et la recopie."""
         height, width, _ = image.shape
         nb_pixels = height * width
         # une ligne par pixel
@@ -105,6 +110,7 @@ def synthetic_image(height: int = 3000, width: int = 4000) -> np.ndarray:
 
 
 def main() -> None:
+    """Compare les deux filtres sur l'image choisie."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--image", help="image à convertir (sinon : image de synthèse)"

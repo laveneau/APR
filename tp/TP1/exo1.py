@@ -13,15 +13,20 @@ from opp.exercise import Exercise, run_as_script
 
 
 class Exercise1(Exercise):
+    """Vérifie que les threads travaillent ensemble, et qu'ils sont attendus."""
+
     nb_threads = 4
 
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
+        """Ajoute le nombre de threads."""
         parser.add_argument("--threads", type=int, default=self.nb_threads)
 
     def read_arguments(self, arguments: argparse.Namespace) -> None:
+        """Retient le nombre de threads, au moins 1."""
         self.nb_threads = max(1, arguments.threads)
 
     def run(self, verbose: bool) -> None:
+        """Note les rangs et les threads que votre fonction utilise."""
         self.recorder = ThreadRecorder(self.nb_threads)
         self.ranks: list[int] = []
 
@@ -37,6 +42,7 @@ class Exercise1(Exercise):
         self.finished, self.final_ranks = self.recorder.all_finished(), sorted(self.ranks)
 
     def check(self) -> bool:
+        """Affiche la première erreur trouvée."""
         if self.recorder.uses_main_thread():  # lui n'est jamais fini : à tester en premier
             self.say("\tle thread principal ne doit pas appeler greet lui-même")
         elif not self.finished:

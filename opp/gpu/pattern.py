@@ -33,6 +33,7 @@ DEFAULT_THREADS = 256
 
 @cache
 def _compiled(functor: Callable[..., Any]) -> Any:
+    """Compile ``functor`` une seule fois, grâce au cache."""
     return gpu.jit(device=True)(functor)
 
 

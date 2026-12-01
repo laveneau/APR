@@ -1,0 +1,11 @@
+# La parité de chaque valeur (EREW).
+
+def parity(X):
+    n = len(X)
+    odd = array(n)
+    for i in range(n) IN PARALLEL:
+        if X[i] % 2 == 1:
+            odd[i] = 1
+        else:
+            odd[i] = 0
+    return odd

@@ -1,0 +1,17 @@
+# Le SCAN exclusif de Blelloch (EREW).
+# La taille de T est une puissance de 2.
+
+def exclusive_scan(T, op, neutral):
+    n = len(T)
+    jump = 1
+    while jump < n:             # la montée
+        for i in range(2 * jump - 1, n, 2 * jump) IN PARALLEL:
+            T[i] = op(T[i - jump], T[i])
+        jump *= 2
+    T[n - 1] = neutral
+    while jump > 1:             # la descente
+        jump //= 2
+        for i in range(2 * jump - 1, n, 2 * jump) IN PARALLEL:
+            left = T[i - jump]
+            T[i - jump] = T[i]
+            T[i] = op(T[i], left)

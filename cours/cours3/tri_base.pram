@@ -1,0 +1,11 @@
+# Le tri par base d'entiers positifs de m bits
+# (EREW si les algorithmes reçus le sont).
+
+def radix_sort(X, m, add, scan, reverse_scan, partition):
+    n = len(X)
+    first = array(n)
+    for bit in range(m):
+        for i in range(n) IN PARALLEL:
+            first[i] = 1 - (X[i] >> bit) % 2
+        X = partition(X, first, add, scan, reverse_scan)
+    return X

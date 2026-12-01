@@ -19,6 +19,8 @@ from contextlib import contextmanager
 
 
 class ReadWriteLock:
+    """Plusieurs lecteurs, ou un seul rédacteur."""
+
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._can_read = threading.Condition(self._lock)
@@ -29,6 +31,7 @@ class ReadWriteLock:
 
     @contextmanager
     def reading(self) -> Iterator[None]:
+        """Pour lire : ``with rw.reading():``."""
         with self._lock:  # début de lecture
             self._can_read.wait_for(
                 lambda: not self._writing and self._waiting_writers == 0
@@ -44,6 +47,7 @@ class ReadWriteLock:
 
     @contextmanager
     def writing(self) -> Iterator[None]:
+        """Pour écrire : ``with rw.writing():``."""
         with self._lock:
             self._waiting_writers += 1
             self._can_write.wait_for(
@@ -72,6 +76,7 @@ class Account:
         self._stats = threading.Lock()
 
     def read(self) -> int:
+        """Lit le solde, avec d'autres lecteurs éventuels."""
         with self.rw.reading():
             with self._stats:
                 self.readers_now += 1
@@ -81,6 +86,7 @@ class Account:
             return value
 
     def deposit(self, amount: int) -> None:
+        """Ajoute ``amount`` au solde, seul dans le compte."""
         with self.rw.writing():
             with self._stats:
                 if self.readers_now:
@@ -95,6 +101,9 @@ def check_invariant(
     nb_writers: int = 2,
     rounds: int = 2000,
 ) -> bool:
+    """Vrai si personne ne lit pendant un dépôt, et si aucun dépôt
+    n'est perdu."""
+
     def reader() -> None:
         for _ in range(rounds):
             account.read()

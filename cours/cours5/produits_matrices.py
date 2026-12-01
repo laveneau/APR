@@ -66,6 +66,7 @@ class SimpleProduct(MatrixProduct):
     def __call__(
         self, torus: Torus, a: np.ndarray, b: np.ndarray
     ) -> np.ndarray:
+        """À l'étape k, diffuse la colonne k de A et la ligne k de B."""
         c = np.zeros_like(a)
         for k in range(torus.width):
             # chez l'émetteur, une copie du bloc ; chez les autres, de
@@ -84,6 +85,7 @@ class CannonProduct(MatrixProduct):
     def __call__(
         self, torus: Torus, a: np.ndarray, b: np.ndarray
     ) -> np.ndarray:
+        """Décale les blocs, puis les fait tourner à chaque étape."""
         # ligne i : i crans à gauche
         a = rotate(torus.row_ring, a, torus.row)
         # colonne j : j crans en haut
@@ -106,6 +108,7 @@ class FoxProduct(MatrixProduct):
     def __call__(
         self, torus: Torus, a: np.ndarray, b: np.ndarray
     ) -> np.ndarray:
+        """Diffuse une diagonale de A, et fait tourner B."""
         c = np.zeros_like(a)
         for k in range(torus.width):
             diagonal = (torus.row + k) % torus.width
@@ -130,6 +133,7 @@ class SnyderProduct(MatrixProduct):
     def __call__(
         self, torus: Torus, a: np.ndarray, b: np.ndarray
     ) -> np.ndarray:
+        """Transpose B, puis réduit une diagonale par étape."""
         b = transpose_blocks(torus, b)
         c = np.empty_like(a)
         for k in range(torus.width):
@@ -150,6 +154,7 @@ PRODUCTS: dict[str, MatrixProduct] = {
 
 
 def main() -> None:
+    """Mesure et vérifie les quatre produits."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--block", type=int, default=500, help="largeur d'un bloc"

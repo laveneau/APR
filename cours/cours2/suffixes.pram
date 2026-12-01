@@ -1,0 +1,14 @@
+# Combine chaque valeur d'une liste avec toutes les suivantes (EREW).
+
+def suffixes(value, next, op):
+    n = len(value)
+    jump = 1
+    while jump < n:
+        for i in range(n) IN PARALLEL:
+            if next[i] is not None:
+                aux = value[next[i]]
+                value[i] = op(value[i], aux)
+                aux = next[i]
+                aux = next[aux]
+                next[i] = aux
+        jump *= 2
