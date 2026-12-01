@@ -4,7 +4,7 @@ Chaque patron est une classe, appliquée à un anneau (:class:`opp.mpi.Ring`) re
 en paramètre : il n'utilise que ``send``, ``recv`` et ``isend``, et marche donc
 aussi sur un :class:`opp.mpi.BidirRing`, une ligne ou une colonne d'un tore.
 
-    mpiexec -n 4 python -m cours.cours5.anneau --size 10000000 --packets 100
+    mpiexec -n 4 python -m exemples.cours5.anneau --size 10000000 --packets 100
 """
 
 from __future__ import annotations

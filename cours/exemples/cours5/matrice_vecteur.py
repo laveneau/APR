@@ -3,7 +3,7 @@
 Le processus ``q`` possède ``r = n / p`` lignes de la matrice et ``r`` valeurs du
 vecteur. Les blocs du vecteur font le tour de l'anneau ; les lignes ne bougent pas.
 
-    mpiexec -n 4 python -m cours.cours5.matrice_vecteur --size 1000
+    mpiexec -n 4 python -m exemples.cours5.matrice_vecteur --size 1000
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import argparse
 
 import numpy as np
 
-from cours.cours5.anneau import AllGather
+from exemples.cours5.anneau import AllGather
 from opp.mpi import Ring
 
 

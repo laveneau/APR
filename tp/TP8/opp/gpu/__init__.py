@@ -13,12 +13,12 @@ from importlib import import_module
 from typing import Any
 
 _EXPORTS = {
-    "elementwise": ("BinaryMap", "Gather", "ParallelFor", "Scatter", "UnaryMap"),
     "histogram": ("AtomicHistogram", "Histogram"),
     "pattern": ("DEFAULT_THREADS", "Pattern", "as_device", "device_function", "nb_blocks"),
     "reduce": ("Reduce",),
     "scan": ("ExclusiveScan", "InclusiveScan"),
     "sync": ("GpuChrono", "lock", "unlock"),
+    "unary_map": ("UnaryMap",),
 }
 _MODULES = {name: module for module, names in _EXPORTS.items() for name in names}
 

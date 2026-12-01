@@ -4,7 +4,7 @@ Tous les processus construisent le même exercice et lancent le travail de
 l'étudiant. Chacun vérifie **son** résultat, et le processus 0 affiche les messages.
 L'exercice est réussi si tous les processus ont le bon résultat.
 
-Les vérifications utilisent :class:`opp.mpi.StrictComm`, qui révèle les
+Les vérifications utilisent :class:`opp.mpi.strict.StrictComm`, qui révèle les
 interblocages. Les mesures utilisent le communicateur ordinaire, et ne sont faites
 que si tout est juste.
 """
@@ -23,7 +23,9 @@ from typing import Any
 
 from opp.chrono import format_duration, measure
 from opp.exercise import Exercise, main
-from opp.mpi import MPI, MpiChrono, StrictComm
+from opp.mpi import MPI
+from opp.mpi.chrono import MpiChrono
+from opp.mpi.strict import StrictComm
 from opp.watchdog import Watchdog
 
 __all__ = ["MpiCase", "MpiExercise", "run_with_mpi"]

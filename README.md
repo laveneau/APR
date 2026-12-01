@@ -9,11 +9,14 @@ patrons parallèles, GPU et MPI, en Python.
 
 | Dossier | Contenu |
 |:--------|:--------|
-| `pdf/` | Les cinq chapitres du cours |
-| `cours/` | Les programmes des chapitres |
-| `opp/` | Les outils et les patrons utilisés par ces programmes |
+| `cours/pdf/` | Les cinq chapitres du cours |
+| `cours/exemples/` | Les programmes des chapitres |
+| `cours/opp/` | Les patrons et les outils du cours, utilisés par ces programmes |
 | `tp/` | Les sujets de TP, avec leur code, leurs tests et leurs benchmarks |
-| `colab/` | Les exemples GPU du chapitre 4, à lancer sur Google Colab |
+
+Chaque TP a son propre dossier `opp/`, qui contient seulement ce dont il a
+besoin. Les fichiers présents à la fois dans le cours et dans un TP sont
+identiques.
 
 Les TP sont parfois corrigés en cours d'année.
 
@@ -41,12 +44,13 @@ pour MPI.
 
 ## Lancer les programmes du cours
 
-Lancez-les depuis la racine du dépôt, par exemple :
+Lancez-les depuis le dossier `cours/`, par exemple :
 
 ```
-python -m unipram cours/cours2/maximum_crew.pram "[3, 9, 4, 1]" --model CREW
-python -m cours.cours4.premiers_noyaux --device sim --size 10000
-mpiexec -n 4 python -m cours.cours5.hello_mpi
+cd cours
+python -m unipram exemples/cours2/maximum_crew.pram "[3, 9, 4, 1]" --model CREW
+python -m exemples.cours4.premiers_noyaux --device sim --size 10000
+mpiexec -n 4 python -m exemples.cours5.hello_mpi
 ```
 
 ## Faire les TP
@@ -61,6 +65,9 @@ python -m pytest            # votre programme est-il juste ?
 python benchmark.py         # est-il efficace ?
 ```
 
+Testez un seul TP à la fois : plusieurs TP ont des fichiers de même nom, et
+pytest ne peut pas les tester ensemble.
+
 ## Utiliser un GPU NVIDIA avec Google Colab
 
 Sans GPU NVIDIA, écrivez votre code sur votre machine, avec son GPU ou le
@@ -69,7 +76,7 @@ simulateur d'unigpu. Testez-le ensuite avec CUDA sur
 
 - chaque TP sur GPU contient un notebook, `colab.ipynb`, et le sujet explique
   comment l'utiliser ;
-- `colab/Cours4.ipynb` lance les exemples du chapitre 4.
+- `cours/exemples/cours4/colab.ipynb` lance les exemples du chapitre 4.
 
 ## Vos solutions
 

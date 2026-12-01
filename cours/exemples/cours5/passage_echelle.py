@@ -8,9 +8,9 @@ compte ni le lancement ni la distribution des données. Sur macOS, fixez
 ailleurs) : sinon chaque processus lance aussi les threads de BLAS. Mesurez
 aussi un seul processus **sans** cette variable : c'est la référence à battre.
 
-    mpiexec -n 1 python -m cours.cours5.passage_echelle produit --sizes 2052 8184
+    mpiexec -n 1 python -m exemples.cours5.passage_echelle produit --sizes 2052 8184
     VECLIB_MAXIMUM_THREADS=1 mpiexec -n 4 \\
-        python -m cours.cours5.passage_echelle produit --sizes 2052 8184
+        python -m exemples.cours5.passage_echelle produit --sizes 2052 8184
 """
 
 from __future__ import annotations
@@ -22,8 +22,8 @@ from typing import Any, Generic, TypeVar
 
 import numpy as np
 
-from cours.cours5.matrice_vecteur import RingMatrixVector
-from cours.cours5.produits_matrices import CannonProduct
+from exemples.cours5.matrice_vecteur import RingMatrixVector
+from exemples.cours5.produits_matrices import CannonProduct
 from opp.mpi import MPI, Communicator, Ring, Torus
 
 

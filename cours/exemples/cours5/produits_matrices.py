@@ -4,7 +4,7 @@ Les quatre classes ont la même interface, :class:`MatrixProduct` : le tore et l
 blocs ``A(i, j)`` et ``B(i, j)`` du processus, qui ne sont pas modifiés, donnent
 le bloc ``C(i, j)``.
 
-    mpiexec -n 4 python -m cours.cours5.produits_matrices --block 500
+    mpiexec -n 4 python -m exemples.cours5.produits_matrices --block 500
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 
-from cours.cours5.anneau import Broadcast, SimpleBroadcast, SumReduce
+from exemples.cours5.anneau import Broadcast, SimpleBroadcast, SumReduce
 from opp.mpi import MPI, BidirRing, Direction, Torus
 
 
