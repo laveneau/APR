@@ -5,7 +5,7 @@ threads consécutifs ``i`` et ``i+1`` lisent des cases distantes de ``stride`` :
 avec ``stride = 1``, un groupe de 32 threads lit 128 octets contigus, en un
 seul accès ; avec un grand ``stride``, il faut un accès par thread.
 
-    python coalescence.py --device metal
+    python -m exemples.cours4.coalescence --device metal
 """
 
 from __future__ import annotations

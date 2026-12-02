@@ -9,7 +9,7 @@ termine et **détecte** l'interblocage.
 La solution classique casse l'attente circulaire : tous les threads prennent
 les verrous **dans le même ordre** (par exemple, par adresse croissante).
 
-    python interblocage.py
+    python -m exemples.cours1.interblocage
 """
 
 from __future__ import annotations

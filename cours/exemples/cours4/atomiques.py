@@ -13,7 +13,9 @@ Un distributeur de tickets, trois façons de faire une somme, et deux histogramm
   uniformes puis tous égaux (contention maximale), avec plusieurs nombres de
   threads et de blocs : une seule configuration ne suffit pas pour conclure !
 
-    python atomiques.py --device metal --size 268435456      # 1 Go de données
+Avec 1 Go de données :
+
+    python -m exemples.cours4.atomiques --device metal --size 268435456
 """
 
 from __future__ import annotations

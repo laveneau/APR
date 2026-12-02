@@ -12,7 +12,7 @@ valeur : une des deux incrémentations est perdue. Le module ``dis`` le montre :
 Avec le GIL, la perte est rare (le GIL ne change de thread que toutes les
 5 ms) ; sans GIL (Python 3.14t), elle est systématique.
 
-    python compteur.py
+    python -m exemples.cours1.compteur
 """
 
 from __future__ import annotations

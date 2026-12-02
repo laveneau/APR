@@ -4,8 +4,8 @@ Deux implantations de la même interface (:class:`ImageFilter`) : une avec
 NumPy, sur le CPU, et une sur le GPU, qui mesure séparément le temps des
 transferts et celui du noyau.
 
-    python sepia.py                          # image de synthèse de 12 Mpixels
-    python sepia.py --image photo.jpg --output photo-sepia.jpg
+    python -m exemples.cours4.sepia   # image de synthèse de 12 Mpixels
+    python -m exemples.cours4.sepia --image photo.jpg --output sortie.jpg
 """
 
 from __future__ import annotations

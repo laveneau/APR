@@ -3,7 +3,7 @@
 Un terminal n'accepte que les opérations usuelles (+, max...) ; en Python, un patron
 accepte n'importe quelle fonction :
 
-    python exemples/cours3/operations.py
+    python -m exemples.cours3.operations
 """
 
 from __future__ import annotations

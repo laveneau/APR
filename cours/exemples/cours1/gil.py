@@ -13,8 +13,8 @@ objet modifie son compteur de références, et plusieurs cœurs qui modifient la
 même case mémoire se la disputent (opérations atomiques, ligne de cache qui
 passe d'un cœur à l'autre).
 
-    python gil.py            # Python classique
-    python3.14t gil.py       # sans GIL
+    python -m exemples.cours1.gil          # Python classique
+    python3.14t -m exemples.cours1.gil     # sans GIL
 """
 
 from __future__ import annotations

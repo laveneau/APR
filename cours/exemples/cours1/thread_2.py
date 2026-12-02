@@ -5,8 +5,8 @@
 Le thread ``num`` calcule les termes ``num, num + p, num + 2p...`` dans une
 variable locale (sa pile), puis range sa somme partielle dans ``results[num]``.
 
-    python thread_2.py 8          # Python « classique » : pas plus rapide (GIL)
-    python3.14t thread_2.py 8     # sans GIL : environ 5 fois plus rapide
+    python -m exemples.cours1.thread_2 8       # avec le GIL : pas plus rapide
+    python3.14t -m exemples.cours1.thread_2 8  # sans GIL : environ 5 fois plus rapide
 """
 
 import sys

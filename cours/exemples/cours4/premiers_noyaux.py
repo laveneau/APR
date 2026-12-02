@@ -1,7 +1,9 @@
 """Premiers noyaux GPU avec unigpu (cours 4, section 2).
 
-python premiers_noyaux.py                  # le premier GPU trouvé
-python premiers_noyaux.py --device sim     # le simulateur (print autorisé)
+Sur le premier GPU trouvé, puis sur le simulateur (où print est autorisé) :
+
+    python -m exemples.cours4.premiers_noyaux
+    python -m exemples.cours4.premiers_noyaux --device sim
 """
 
 from __future__ import annotations

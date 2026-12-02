@@ -18,7 +18,7 @@ n'en propose pas, alors on lit et on écrit la donnée protégée avec des
 opérations atomiques, qui passent toujours par la mémoire commune. Avec
 ``counter[0] = counter[0] + 1``, Metal compte environ 160 blocs sur 10 000.
 
-    python verrou.py --device metal
+    python -m exemples.cours1.verrou --device metal
 """
 
 from __future__ import annotations

@@ -5,8 +5,8 @@ Deux façons d'attendre la fin des tâches :
 * un sémaphore initialisé à 0 : chaque tâche fait V, le programme fait P(nb_tâches) ;
 * des *futurs* : ``push_task`` retourne un futur, dont ``result()`` attend la valeur.
 
-    python pi_pool.py          # avec le GIL : pas d'accélération
-    python3.14t pi_pool.py     # sans GIL
+    python -m exemples.cours1.pi_pool       # avec le GIL : aucun gain
+    python3.14t -m exemples.cours1.pi_pool  # sans GIL
 """
 
 from __future__ import annotations

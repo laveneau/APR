@@ -1,6 +1,6 @@
 """Premier programme MPI (cours 5, section 4.1).
 
-mpiexec -n 4 python hello_mpi.py
+mpiexec -n 4 python -m exemples.cours5.hello_mpi
 """
 
 from mpi4py import MPI  # l'import démarre MPI
